@@ -1,33 +1,48 @@
-@extends('layouts.guest') <!-- Extends your master layout -->
+@extends('layouts.guest')
+
+@section('title', 'Sign in')
 
 @section('content')
-        <div class="w-screen h-screen flex flex-col justify-center items-center">
-            <div class="w-75 flex flex-col justify-center items-center rounded-xl shadow 2xl shadow-gray-500 py-8 px-0 gap-10">
-                <div class="font-bold text-2xl">IT Asset Management</div>
-                <div class="card-body">
-                    <form method="POST" action="{{ route('login') }}" class="w-full flex flex-col justify-center items-center">
-                        @csrf
-                        
-                        <div class="mb-3">
-                            @error('username')
-                            <p class="text-red-500">{{ $message }}</p>
-                            @enderror
-                            <label for="username">Username</label>
-                            <input type="text" name="username" id="username" class="border rounded-lg bg-gray-100" value="{{ old('username') }}" required autofocus>
-                            
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="password">Password</label>
-                            <input type="password" name="password" id="password" class="border rounded-lg bg-gray-100" required>
-                            @error('password')
-                                <small class="text-danger">{{ $message }}</small>
-                            @enderror
-                        </div>
-
-                        <button type="submit" class="p-3 mt-3 bg-blue-400 rounded-lg text-white font-bold hover:bg-blue-500">Log In</button>
-                    </form>
-                </div>
-            </div>
+    <div class="bg-white rounded-2xl shadow-2xl p-8">
+        <div class="text-center mb-8">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 font-bold text-lg">IT</span>
+            <h1 class="mt-4 text-2xl font-bold text-slate-900">IT Asset Management</h1>
+            <p class="mt-1 text-sm text-slate-500">Sign in to manage hardware and assignments.</p>
         </div>
+
+        <form method="POST" action="{{ route('login') }}" class="space-y-5">
+            {{-- CSRF token is mandatory on every POST form. --}}
+            @csrf
+
+            <div>
+                <label for="username" class="block text-sm font-medium text-slate-700">Username</label>
+                <input type="text" name="username" id="username" value="{{ old('username') }}"
+                       required autofocus autocomplete="username"
+                       class="mt-1 block w-full rounded-lg border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 {{ $errors->has('username') ? 'border-red-400' : 'border-slate-300' }}">
+                {{-- old() repopulates the field after a failed attempt. --}}
+                @error('username')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-slate-700">Password</label>
+                <input type="password" name="password" id="password"
+                       required autocomplete="current-password"
+                       class="mt-1 block w-full rounded-lg border px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 {{ $errors->has('password') ? 'border-red-400' : 'border-slate-300' }}">
+                @error('password')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <button type="submit"
+                    class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
+                Log In
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-xs text-slate-400">
+            Default demo account: <span class="font-mono">admin</span> / <span class="font-mono">password123</span>
+        </p>
+    </div>
 @endsection

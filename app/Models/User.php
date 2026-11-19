@@ -2,23 +2,45 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['username', 'password'])] // Updated to username
-#[Hidden(['password', 'remember_token'])]
+/**
+ * Application operator authenticated by a unique username instead of email.
+ *
+ * The system deliberately has no `role` column: every authenticated user is a
+ * full IT administrator for this MVP.
+ */
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
-     * Get the attributes that should be cast.
+     * The attributes that are mass assignable.
+     *
+     * `password` is passed through Hash::make() by the seeder/factory before it
+     * reaches this model, so it is stored as a bcrypt hash.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'username',
+        'password',
+    ];
+
+    /**
+     * Attributes hidden from array/JSON serialisation.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * Attribute casting for secrets.
      *
      * @return array<string, string>
      */
